@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Urban Edge Streetwear | Botiga Oficial</title>
+
+    <!-- Tipografies corporatives -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --negro: #000000;
+            --blanco: #ffffff;
+            --gris-oscuro: #1f1f1f;
+            --gris-medio: #3a3a3a;
+            --gris-claro: #f2f2f2;
+            --accent: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--negro);
+            color: var(--blanco);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--gris-oscuro);
+            border-bottom: 1px solid var(--gris-medio);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-area img {
+            height: 60px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            color: var(--gris-claro);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: var(--blanco);
+            color: var(--negro);
+            border-radius: 999px;
+            padding: 0 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* BOTÓS */
+        .btn {
+            padding: 0.6rem 1.3rem;
+            border-radius: 999px;
+            border: 1px solid var(--blanco);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            background: transparent;
+            color: var(--blanco);
+        }
+
+        .btn-primary {
+            background: var(--blanco);
+            color: var(--negro);
+        }
+
+        .btn-primary:hover {
+            background: var(--gris-claro);
+        }
+
+        .btn-outline:hover {
+            background: var(--gris-medio);
+        }
+
+        .btn-small {
+            padding: 0.4rem 0.9rem;
+            font-size: 0.8rem;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--negro), var(--gris-oscuro));
+            padding: 3rem 0 2.5rem;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            margin: 0.6rem 0;
+            color: var(--gris-claro);
+            max-width: 32rem;
+        }
+
+        .claim {
+            font-size: 1.1rem;
+            margin-top: 0.3rem;
+            color: var(--gris-claro);
+            font-style: italic;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.2rem;
+        }
+
+        .hero-mockups {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+        }
+
+        .mockup-card {
+            background: var(--gris-medio);
+            border-radius: 10px;
+            padding: 0.8rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--gris-claro);
+        }
+
+        .mockup-image {
+            background: var(--gris-oscuro);
+            border-radius: 8px;
+            height: 120px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+        }
+
+        /* SECCIONS GENERALS */
+        section {
+            padding: 2.5rem 0;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: baseline;
+            margin-bottom: 1.2rem;
+        }
+
+        .section-header p {
+            color: var(--gris-claro);
+            font-size: 0.9rem;
+        }
+
+        /* SOBRE NOSALTRES */
+        .about {
+            background: var(--gris-oscuro);
+            border-radius: 12px;
+            padding: 1.8rem;
+        }
+
+        .about p {
+            color: var(--gris-claro);
+            margin-bottom: 0.8rem;
+        }
+
+        /* PRODUCTES */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--gris-oscuro);
+            border-radius: 10px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .product-image {
+            background: var(--gris-medio);
+            border-radius: 8px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gris-claro);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .product-title {
+            font-size: 1.05rem;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--gris-claro);
+        }
+
+        .product-variations {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            margin-top: 0.4rem;
+        }
+
+        .product-variations select {
+            width: 100%;
+            padding: 0.35rem 0.5rem;
+            border-radius: 6px;
+            border: 1px solid var(--gris-medio);
+            background: var(--negro);
+            color: var(--blanco);
+            font-size: 0.8rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+        }
+
+        /* PÀGINA PRODUCTE INDIVIDUAL */
+        .product-detail {
+            background: var(--gris-oscuro);
+            border-radius: 12px;
+            padding: 1.8rem;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .product-detail-main {
+            background: var(--gris-medio);
+            border-radius: 10px;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gris-claro);
+            text-transform: uppercase;
+        }
+
+        .product-detail-info p {
+            color: var(--gris-claro);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* EDGE CLUB */
+        .loyalty {
+            background: var(--gris-oscuro);
+            border-radius: 12px;
+            padding: 1.8rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            border: 1px solid var(--gris-medio);
+            padding: 0.5rem 0.6rem;
+        }
+
+        th {
+            background: var(--gris-medio);
+            text-align: left;
+        }
+
+        .loyalty ul {
+            margin-left: 1rem;
+            margin-top: 0.5rem;
+            color: var(--gris-claro);
+            font-size: 0.9rem;
+        }
+
+        /* REGISTRE EDGE CLUB */
+        .edge-form {
+            margin-top: 1.5rem;
+            background: var(--gris-oscuro);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .edge-form label {
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .edge-form input,
+        .edge-form select {
+            width: 100%;
+            padding: 0.5rem 0.6rem;
+            border-radius: 6px;
+            border: 1px solid var(--gris-medio);
+            background: var(--negro);
+            color: var(--blanco);
+            font-size: 0.85rem;
+            margin-bottom: 0.7rem;
+        }
+
+        /* CONTACTE */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 2rem;
+        }
+
+        .contact-grid p {
+            color: var(--gris-claro);
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.5rem 0.6rem;
+            border-radius: 6px;
+            border: 1px solid var(--gris-medio);
+            background: var(--negro);
+            color: var(--blanco);
+            font-size: 0.85rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .contact-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        /* CARRITO / CHECKOUT */
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 340px;
+            max-width: 100%;
+            height: 100vh;
+            background: var(--gris-oscuro);
+            border-left: 1px solid var(--gris-medio);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-panel.open {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gris-medio);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-body {
+            padding: 1rem;
+            flex: 1;
+            overflow-y: auto;
+            font-size: 0.85rem;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid var(--gris-medio);
+            padding: 0.6rem 0;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+        }
+
+        .cart-footer {
+            padding: 1rem;
+            border-top: 1px solid var(--gris-medio);
+        }
+
+        .cart-summary {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+        }
+
+        .checkout-step {
+            margin-top: 0.8rem;
+            font-size: 0.8rem;
+            color: var(--gris-claro);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .product-detail {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.6rem;
+            }
+
+            nav ul {
+                gap: 0.9rem;
+                font-size: 0.8rem;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <div class="container header-inner">
+        <div class="logo-area">
+            <!-- Substitueix "logo.png" pel teu arxiu real -->
+            <img src="logo.png" alt="Logo Urban Edge Streetwear" />
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#about">Sobre nosaltres</a></li>
+                <li><a href="#productes">Productes</a></li>
+                <li><a href="#product-detail">Detall producte</a></li>
+                <li><a href="#edgeclub">EDGE CLUB</a></li>
+                <li><a href="#contacte">Contacte</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" id="cartToggle">
+            Cistella
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div>
+                <h1>Urban Edge Streetwear</h1>
+                <p>Vesteix el carrer</p>
+                <p class="claim">Moda urbana inspirada en la cultura street i l’expressió personal.</p>
+                <div class="hero-cta">
+                    <a href="#productes" class="btn btn-primary">Comprar ara</a>
+                    <a href="#edgeclub" class="btn btn-outline">EDGE CLUB</a>
+                </div>
+            </div>
+            <div class="hero-mockups">
+                <div class="mockup-card">
+                    <div class="mockup-image">Mockup samarreta</div>
+                    Samarreta amb logo URBAN EDGE, tall unisex, estil street.
+                </div>
+                <div class="mockup-card">
+                    <div class="mockup-image">Mockup dessuadora</div>
+                    Dessuadora oversize amb gràfic frontal i mànigues amples.
+                </div>
+                <div class="mockup-card">
+                    <div class="mockup-image">Mockup pantalons</div>
+                    Pantalons cargo amb butxaques laterals i fit còmode.
+                </div>
+                <div class="mockup-card">
+                    <div class="mockup-image">Mockup gorra</div>
+                    Gorra snapback amb brodat Urban Edge.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE NOSALTRES -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sobre nosaltres</h2>
+                <p>Urban Edge Streetwear neix al Raval per portar la cultura street a cada peça.</p>
+            </div>
+            <div class="about">
+                <p><strong>Urban Edge Streetwear</strong> és una marca de roba urbana que combina disseny, identitat i cultura street. Oferim samarretes, dessuadores, pantalons i accessoris amb edicions limitades.</p>
+                <p><strong>Buyer persona:</strong> joves de 16 a 35 anys, connectats a les xarxes socials, amants de la música urbana i que veuen la moda com una forma d’expressió personal.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTES -->
+    <section id="productes">
+        <div class="container">
+            <div class="section-header">
+                <h2>Productes destacats</h2>
+                <p>Tria la talla, afegeix a la cistella i simula el procés de compra.</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- Producte 1 -->
+                <article class="product-card" data-id="1" data-name="Samarreta URBAN EDGE" data-price="29.90">
+                    <div class="product-image">Imatge samarreta logo</div>
+                    <h3 class="product-title">Samarreta URBAN EDGE</h3>
+                    <div class="product-meta">
+                        <span>29,90 €</span>
+                        <span>Unisex</span>
+                    </div>
+                    <div class="product-variations">
+                        <label for="size-1" style="font-size:0.8rem;">Talla</label>
+                        <select id="size-1" class="size-select">
+                            <option value="S">S</option>
+                            <option value="M" selected>M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                        </select>
+                        <label for="color-1" style="font-size:0.8rem;">Color</label>
+                        <select id="color-1" class="color-select">
+                            <option value="Negre">Negre</option>
+                            <option value="Blanc">Blanc</option>
+                            <option value="Gris">Gris</option>
+                        </select>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-small add-to-cart">Afegir a la cistella</button>
+                        <a href="#product-detail" class="btn btn-outline btn-small">Veure detall</a>
+                    </div>
+                </article>
+
+                <!-- Producte 2 -->
+                <article class="product-card" data-id="2" data-name="Dessuadora Street Oversize" data-price="59.90">
+                    <div class="product-image">Imatge dessuadora</div>
+                    <h3 class="product-title">Dessuadora Street Oversize</h3>
+                    <div class="product-meta">
+                        <span>59,90 €</span>
+                        <span>Unisex</span>
+                    </div>
+                    <div class="product-variations">
+                        <label for="size-2" style="font-size:0.8rem;">Talla</label>
+                        <select id="size-2" class="size-select">
+                            <option value="S">S</option>
+                            <option value="M" selected>M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                        </select>
+                        <label for="color-2" style="font-size:0.8rem;">Color</label>
+                        <select id="color-2" class="color-select">
+                            <option value="Negre">Negre</option>
+                            <option value="Gris">Gris</option>
+                        </select>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-small add-to-cart">Afegir a la cistella</button>
+                        <a href="#product-detail" class="btn btn-outline btn-small">Veure detall</a>
+                    </div>
+                </article>
+
+                <!-- Producte 3 -->
+                <article class="product-card" data-id="3" data-name="Pantalons Cargo Night" data-price="49.90">
+                    <div class="product-image">Imatge pantalons cargo</div>
+                    <h3 class="product-title">Pantalons Cargo Night</h3>
+                    <div class="product-meta">
+                        <span>49,90 €</span>
+                        <span>Home</span>
+                    </div>
+                    <div class="product-variations">
+                        <label for="size-3" style="font-size:0.8rem;">Talla</label>
+                        <select id="size-3" class="size-select">
+                            <option value="28">28</option>
+                            <option value="30" selected>30</option>
+                            <option value="32">32</option>
+                            <option value="34">34</option>
+                        </select>
+                        <label for="color-3" style="font-size:0.8rem;">Color</label>
+                        <select id="color-3" class="color-select">
+                            <option value="Negre">Negre</option>
+                            <option value="Gris fosc">Gris fosc</option>
+                        </select>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-small add-to-cart">Afegir a la cistella</button>
+                        <a href="#product-detail" class="btn btn-outline btn-small">Veure detall</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÀGINA PRODUCTE INDIVIDUAL (SIMULACIÓ) -->
+    <section id="product-detail">
+        <div class="container">
+            <div class="section-header">
+                <h2>Detall producte</h2>
+                <p>Exemple de pàgina de producte per a la samarreta URBAN EDGE.</p>
+            </div>
+            <div class="product-detail">
+                <div class="product-detail-main">
+                    Mockup samarreta URBAN EDGE (imatge gran)
+                </div>
+                <div class="product-detail-info">
+                    <h3>Samarreta URBAN EDGE Logo</h3>
+                    <p>Teixit de cotó 100%, tall unisex, pensada per al dia a dia i per combinar amb qualsevol outfit streetwear.</p>
+                    <p><strong>Preu:</strong> 29,90 €</p>
+                    <p><strong>Talles:</strong> S, M, L, XL</p>
+                    <p><strong>Colors:</strong> Negre, Blanc, Gris</p>
+                    <button class="btn btn-primary btn-small" onclick="alert('Aquesta és una simulació de compra.');">
+                        Afegir a la cistella
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDGE CLUB -->
+    <section id="edgeclub">
+        <div class="container">
+            <div class="section-header">
+                <h2>EDGE CLUB – Programa de fidelització</h2>
+                <p>No és només roba. És actitud. És carrer. Forma part de la comunitat Urban Edge.</p>
+            </div>
+
+            <div class="loyalty">
+                <p><strong>EDGE CLUB</strong> és el programa de fidelització d’Urban Edge Streetwear creat per premiar els clients més fidels i fer-los sentir part de la comunitat.</p>
+
+                <h3>Com s’aconsegueixen punts?</h3>
+                <table>
+                    <tr><th>Acció</th><th>Punts</th></tr>
+                    <tr><td>Compra (1 € = 1 punt)</td><td>Variable</td></tr>
+                    <tr><td>Recomanar un amic</td><td>100 punts</td></tr>
+                    <tr><td>Compartir contingut oficial a Instagram o TikTok</td><td>20 punts</td></tr>
+                    <tr><td>Compra en llançament exclusiu</td><td>+50 punts</td></tr>
+                </table>
+
+                <h3 style="margin-top:1.5rem;">Com es poden bescanviar els punts?</h3>
+                <table>
+                    <tr><th>Punts</th><th>Recompensa</th></tr>
+                    <tr><td>150 punts</td><td>Descompte de 5 €</td></tr>
+                    <tr><td>300 punts</td><td>Descompte de 10 €</td></tr>
+                    <tr><td>500 punts</td><td>Samarreta exclusiva</td></tr>
+                    <tr><td>800 punts</td><td>Accés anticipat a col·lecció limitada</td></tr>
+                </table>
+
+                <h3 style="margin-top:1.5rem;">Condicions del programa</h3>
+                <ul>
+                    <li>Els punts no caduquen durant el primer any.</li>
+                    <li>Els punts no són transferibles.</li>
+                    <li>Urban Edge es reserva el dret de modificar el programa amb avís previ.</li>
+                </ul>
+
+                <h3 style="margin-top:1.5rem;">Indicadors d’avaluació (interns)</h3>
+                <ul>
+                    <li>Nombre de clients inscrits a EDGE CLUB</li>
+                    <li>Percentatge de compra repetida</li>
+                    <li>Valor mitjà de la comanda</li>
+                    <li>Participació a xarxes socials</li>
+                    <li>Ús dels punts acumulats</li>
+                </ul>
+
+                <!-- FORMULARI REGISTRE EDGE CLUB -->
+                <div class="edge-form">
+                    <h3>Registra’t a EDGE CLUB</h3>
+                    <form onsubmit="event.preventDefault(); alert('Registre EDGE CLUB simulat.');">
+                        <label for="edge-nom">Nom i cognoms</label>
+                        <input type="text" id="edge-nom" required />
+
+                        <label for="edge-email">Correu electrònic</label>
+                        <input type="email" id="edge-email" required />
+
+                        <label for="edge-edat">Franja d’edat</label>
+                        <select id="edge-edat">
+                            <option value="16-20">16-20</option>
+                            <option value="21-25">21-25</option>
+                            <option value="26-30">26-30</option>
+                            <option value="31-35">31-35</option>
+                        </select>
+
+                        <button type="submit" class="btn btn-primary">Unir-me a EDGE CLUB</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTE -->
+    <section id="contacte">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contacte i xarxes socials</h2>
+                <p>Botiga física al Raval i presència activa a xarxes socials.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div>
+                    <p><strong>Adreça:</strong><br>Rambla del Raval, 17 – 08001 Barcelona</p>
+                    <p><strong>Telèfon:</strong><br>93 456 78 90</p>
+                    <p><strong>Correu electrònic:</strong><br><a href="mailto:info@urbanedgestreetwear.com">info@urbanedgestreetwear.com</a></p>
+
+                    <h3 style="margin-top:1rem;">Xarxes socials</h3>
+                    <p>Instagram: @urbanedgewear</p>
+                    <p>TikTok: @urbanedgewear</p>
+                    <p>Pinterest: Urban Edge @urbanedgewear</p>
+
+                    <h4 style="margin-top:1rem;">Missatge promocional EDGE CLUB</h4>
+                    <p style="font-size:0.85rem; color:var(--gris-claro);">
+                        No és només roba. És actitud. És carrer. Presentem EDGE CLUB, el nostre programa de fidelització.
+                        Compra, suma punts i accedeix a avantatges exclusius. Ja disponible a Urban Edge.
+                    </p>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Escriu-nos</h3>
+                    <form onsubmit="event.preventDefault(); alert('Missatge enviat (simulació).');">
+                        <input type="text" placeholder="Nom" required />
+                        <input type="email" placeholder="Correu electrònic" required />
+                        <textarea placeholder="Missatge"></textarea>
+                        <button type="submit" class="btn btn-primary">Enviar missatge</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- CARRITO / CHECKOUT SIMULAT -->
+<div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+        <span>Cistella</span>
+        <button class="btn btn-outline btn-small" id="closeCart">Tancar</button>
+    </div>
+    <div class="cart-body" id="cartItems">
+        <p style="color:var(--gris-claro); font-size:0.85rem;">Encara no hi ha productes a la cistella.</p>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-summary">
+            <span>Total:</span>
+            <span id="cartTotal">0,00 €</span>
+        </div>
+        <button class="btn btn-primary" id="checkoutBtn">Simular checkout</button>
+        <div class="checkout-step" id="checkoutInfo">
+            Pas 1: Revisa els productes i el total abans de continuar.
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container" style="padding:1.2rem 0; text-align:center; font-size:0.8rem; color:var(--gris-claro);">
+        © Urban Edge Streetwear · Barcelona · 2026 · EDGE CLUB
+    </div>
+</footer>
+
+<script>
+    // Carrito simple en memòria
+    const cart = [];
+    const cartToggle = document.getElementById('cartToggle');
+    const cartPanel = document.getElementById('cartPanel');
+    const closeCart = document.getElementById('closeCart');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartCount = document.getElementById('cartCount');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const checkoutInfo = document.getElementById('checkoutInfo');
+
+    function formatPrice(num) {
+        return num.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function renderCart() {
+        cartItems.innerHTML = '';
+        if (cart.length === 0) {
+            cartItems.innerHTML = '<p style="color:var(--gris-claro); font-size:0.85rem;">Encara no hi ha productes a la cistella.</p>';
+            cartTotal.textContent = '0,00 €';
+            cartCount.textContent = '0';
+            return;
+        }
+
+        let total = 0;
+        cart.forEach((item, index) => {
+            total += item.price;
+            const div = document.createElement('div');
+            div.className = 'cart-item';
+            div.innerHTML = `
+                <div class="cart-item-title">${item.name}</div>
+                <div style="font-size:0.8rem; color:var(--gris-claro);">
+                    Talla: ${item.size} · Color: ${item.color}
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.2rem;">
+                    <span>${formatPrice(item.price)}</span>
+                    <button class="btn btn-outline btn-small" data-index="${index}">Eliminar</button>
+                </div>
+            `;
+            cartItems.appendChild(div);
+        });
+
+        cartTotal.textContent = formatPrice(total);
+        cartCount.textContent = cart.length.toString();
+
+        // Botons eliminar
+        cartItems.querySelectorAll('button[data-index]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const i = parseInt(btn.getAttribute('data-index'), 10);
+                cart.splice(i, 1);
+                renderCart();
+            });
+        });
+    }
+
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const card = btn.closest('.product-card');
+            const id = card.getAttribute('data-id');
+            const name = card.getAttribute('data-name');
+            const price = parseFloat(card.getAttribute('data-price'));
+            const size = card.querySelector('.size-select').value;
+            const color = card.querySelector('.color-select').value;
+
+            cart.push({ id, name, price, size, color });
+            renderCart();
+            cartPanel.classList.add('open');
+        });
+    });
+
+    cartToggle.addEventListener('click', () => {
+        cartPanel.classList.toggle('open');
+    });
+
+    closeCart.addEventListener('click', () => {
+        cartPanel.classList.remove('open');
+    });
+
+    checkoutBtn.addEventListener('click', () => {
+        if (cart.length === 0) {
+            alert('La cistella està buida. Afegeix algun producte.');
+            return;
+        }
+        checkoutInfo.textContent = 'Pas 2: Dades de pagament i enviament (simulació). Gràcies per comprar a Urban Edge!';
+        alert('Checkout simulat. Aquesta és una demostració del procés de compra.');
+    });
+</script>
+</body>
+</html>
